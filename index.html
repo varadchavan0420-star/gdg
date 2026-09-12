@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PixelFold — Turn Images Into Beautiful PDFs</title>
+  <meta name="description" content="Convert, organize, edit, and orchestrate your images into executive-grade PDF documents in seconds. 100% private, client-side studio." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Cropper.js CSS CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css" />
+
+  <!-- PixelFold Modular Stylesheets -->
+  <link rel="stylesheet" href="css/luxury-theme.css" />
+  <link rel="stylesheet" href="css/studio.css" />
+  <link rel="stylesheet" href="css/editor.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- ====================================================================
+         VIEW 1: LANDING PAGE
+         ==================================================================== -->
+    <div id="landing-view" class="view-section">
+      <!-- Glassmorphic Sticky Navigation -->
+      <nav class="landing-nav">
+        <div class="brand-emblem">
+          <div class="brand-icon-wrapper">
+            <i data-lucide="layers" style="width: 22px; height: 22px;"></i>
+          </div>
+          <span>Pixel<span style="color: var(--violet-400);">Fold</span></span>
+        </div>
+
+        <div class="nav-links">
+          <a href="#how-it-works" class="nav-link">How it Works</a>
+          <a href="#features" class="nav-link">Features</a>
+          <a href="#privacy" class="nav-link">100% Privacy</a>
+        </div>
+
+        <div class="nav-actions">
+          <button id="nav-open-studio-btn" class="btn btn-primary">
+            <i data-lucide="sparkles" style="width: 16px; height: 16px;"></i>
+            <span>Open Studio</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="hero-glow-sphere"></div>
+        <div class="hero-content">
+          <div class="badge badge-glow">
+            <i data-lucide="shield-check" style="width: 14px; height: 14px;"></i>
+            <span>✦ Fast • 100% Private • Studio Quality</span>
+          </div>
+
+          <h1 class="hero-title">
+            Turn Images Into <br />
+            <span class="gradient-text">Beautiful PDFs.</span>
+          </h1>
+
+          <p class="hero-subtext">
+            Combine photos, scans, and documents into a clean, professional PDF in seconds.
+            Organize pages, fine-tune color grading, crop with precision, and export executive documents client-side.
+          </p>
+
+          <div class="hero-cta-group">
+            <button id="landing-upload-btn" class="btn btn-primary pulse-glow">
+              <i data-lucide="upload-cloud" style="width: 18px; height: 18px;"></i>
+              <span>Upload Images</span>
+            </button>
+            <button id="landing-demo-btn" class="btn btn-secondary">
+              <i data-lucide="play-circle" style="width: 18px; height: 18px;"></i>
+              <span>Try Demo</span>
+            </button>
+          </div>
+
+          <div class="supported-formats-pill">
+            <i data-lucide="file-check" style="width: 14px; height: 14px; color: var(--emerald-400);"></i>
+            <span>JPG • PNG • WEBP • HEIC</span>
+          </div>
+
+          <!-- Hidden Native File Picker -->
+          <input type="file" id="landing-file-input" multiple accept="image/jpeg,image/png,image/webp,image/gif,image/svg+xml,.heic,.jpg,.jpeg,.png,.webp" style="display: none;" />
+
+          <!-- Interactive Drag & Drop Area -->
+          <div id="landing-dropzone" class="landing-dropzone">
+            <div class="dropzone-icon-box">
+              <i data-lucide="folder-up" style="width: 32px; height: 32px;"></i>
+            </div>
+            <h3 class="dropzone-title">Drop your images here to start</h3>
+            <p class="dropzone-desc">Drag & drop files or click anywhere inside to browse</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive Product Workflow Showcase -->
+      <section id="how-it-works" class="workflow-showcase-section">
+        <div class="workflow-card">
+          <div class="workflow-steps">
+            <div class="workflow-step-item">
+              <div class="step-header">
+                <span class="step-num">01</span>
+                <span class="step-title">Ingest Images</span>
+              </div>
+              <p class="step-desc">Drag and drop receipts, multi-page contracts, or photo collections with instant local preview.</p>
+            </div>
+
+            <div class="workflow-step-item">
+              <div class="step-header">
+                <span class="step-num">02</span>
+                <span class="step-title">Organize Sequence</span>
+              </div>
+              <p class="step-desc">Reorder pages seamlessly with fluid drag-and-drop handles. Rotate, duplicate, or prune in one click.</p>
+            </div>
+
+            <div class="workflow-step-item">
+              <div class="step-header">
+                <span class="step-num">03</span>
+                <span class="step-title">Fine-Tune & Grade</span>
+              </div>
+              <p class="step-desc">One-click B&W Document Scan preset, precision cropping, brightness, contrast, and convolution sharpness.</p>
+            </div>
+
+            <div class="workflow-step-item">
+              <div class="step-header">
+                <span class="step-num">04</span>
+                <span class="step-title">Synthesize PDF</span>
+              </div>
+              <p class="step-desc">Target A4, Letter, Legal, or Photo Album grids. Synthesizes 100% locally in your browser memory.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features Grid -->
+      <section id="features" class="features-section">
+        <div class="section-header">
+          <div class="badge badge-neutral">STUDIO CAPABILITIES</div>
+          <h2 class="section-title">Engineered For Perfection</h2>
+        </div>
+
+        <div class="features-grid">
+          <div class="glass-card feature-card">
+            <div class="feature-icon-box" style="background: rgba(16, 185, 129, 0.15); color: var(--emerald-400);">
+              <i data-lucide="lock" style="width: 24px; height: 24px;"></i>
+            </div>
+            <h3 class="feature-title">100% Client-Side Privacy</h3>
+            <p class="feature-desc">Your private documents never leave your device. All rendering, color grading, and PDF synthesis occur strictly in browser memory.</p>
+          </div>
+
+          <div class="glass-card feature-card">
+            <div class="feature-icon-box" style="background: rgba(99, 102, 241, 0.15); color: var(--indigo-500);">
+              <i data-lucide="sliders" style="width: 24px; height: 24px;"></i>
+            </div>
+            <h3 class="feature-title">Document Scan Presets</h3>
+            <p class="feature-desc">Instantly convert camera snapshots into high-contrast black-and-white executive scans with enhanced text legibility.</p>
+          </div>
+
+          <div class="glass-card feature-card">
+            <div class="feature-icon-box" style="background: rgba(139, 92, 246, 0.15); color: var(--violet-400);">
+              <i data-lucide="crop" style="width: 24px; height: 24px;"></i>
+            </div>
+            <h3 class="feature-title">Interactive Aspect Cropping</h3>
+            <p class="feature-desc">Trim margins, cut unwanted background borders, and lock aspect ratios to A4, 16:9, 4:3, or 1:1 with Cropper.js.</p>
+          </div>
+
+          <div class="glass-card feature-card">
+            <div class="feature-icon-box" style="background: rgba(245, 158, 11, 0.15); color: var(--amber-400);">
+              <i data-lucide="grid" style="width: 24px; height: 24px;"></i>
+            </div>
+            <h3 class="feature-title">Photo Album Grids</h3>
+            <p class="feature-desc">Switch from Document Mode to Photo Mode to pack 1, 2, 4, or 9 photos per sheet in customizable gallery layouts.</p>
+          </div>
+
+          <div class="glass-card feature-card">
+            <div class="feature-icon-box" style="background: rgba(56, 189, 248, 0.15); color: #38bdf8;">
+              <i data-lucide="file-text" style="width: 24px; height: 24px;"></i>
+            </div>
+            <h3 class="feature-title">Executive Page Standards</h3>
+            <p class="feature-desc">Choose from A4, A5, Letter, and Legal formats in Portrait or Landscape with calibrated corporate margin scales.</p>
+          </div>
+
+          <div class="glass-card feature-card">
+            <div class="feature-icon-box" style="background: rgba(244, 63, 94, 0.15); color: var(--rose-400);">
+              <i data-lucide="download" style="width: 24px; height: 24px;"></i>
+            </div>
+            <h3 class="feature-title">High-Fidelity PDF Engine</h3>
+            <p class="feature-desc">Generates crisp, printable PDF blobs in real time. Direct download or preview instantly in a new browser tab.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Footer -->
+      <footer id="privacy" style="padding: 40px 24px; text-align: center; border-top: 1px solid var(--border-subtle); color: var(--text-muted); font-size: 13px;">
+        <div style="max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 8px;">
+          <div style="font-weight: 700; color: var(--text-primary); font-size: 15px;">PixelFold Studio</div>
+          <div>Executive-grade client-side image-to-PDF orchestration. Zero telemetry. Zero server storage.</div>
+          <div style="margin-top: 12px; font-size: 12px;">© 2026 PixelFold. Built with pure HTML5, CSS3, and ES6+ Canvas & jsPDF.</div>
+        </div>
+      </footer>
+    </div>
+
+
+    <!-- ====================================================================
+         VIEW 2: STUDIO WORKSPACE (THE MAIN EDITOR)
+         ==================================================================== -->
+    <div id="studio-workspace" class="hidden">
+      <!-- Studio Top Navigation Bar -->
+      <header class="studio-topbar">
+        <div class="topbar-left">
+          <div class="brand-emblem" style="font-size: 17px;">
+            <div class="brand-icon-wrapper" style="width: 32px; height: 32px;">
+              <i data-lucide="layers" style="width: 18px; height: 18px;"></i>
+            </div>
+            <span>Pixel<span style="color: var(--violet-400);">Fold</span></span>
+          </div>
+
+          <div class="doc-title-input-wrapper">
+            <i data-lucide="file-text" style="width: 14px; height: 14px; color: var(--text-muted);"></i>
+            <input type="text" id="doc-title-input" class="doc-title-input" value="PixelFold_Document" spellcheck="false" title="Click to rename document" />
+            <i data-lucide="edit-2" style="width: 12px; height: 12px; color: var(--text-muted); opacity: 0.7;"></i>
+          </div>
+        </div>
+
+        <div class="topbar-center">
+          <span id="page-count-badge" class="badge badge-neutral">0 Pages</span>
+          <span id="mode-badge" class="badge badge-glow">Document Mode</span>
+        </div>
+
+        <div class="topbar-right">
+          <button id="topbar-new-project-btn" class="btn btn-secondary" title="Start a fresh project">
+            <i data-lucide="plus-circle" style="width: 15px; height: 15px;"></i>
+            <span>New Project</span>
+          </button>
+
+          <button id="topbar-export-btn" class="btn btn-primary" title="Synthesize and download PDF">
+            <i data-lucide="download" style="width: 16px; height: 16px;"></i>
+            <span>Export PDF</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Studio 3-Column Workspace -->
+      <main class="studio-main">
+
+        <!-- ------------------------------------------------------------------
+             LEFT SIDEBAR: PAGE & SEQUENCE MANAGER
+             ------------------------------------------------------------------ -->
+        <aside class="studio-sidebar-left">
+          <div class="sidebar-header">
+            <div class="sidebar-heading">
+              <i data-lucide="list-ordered" style="width: 15px; height: 15px; color: var(--indigo-500);"></i>
+              <span>Page Sequence</span>
+            </div>
+            <div class="sidebar-actions">
+              <button id="sidebar-add-files-btn" class="btn btn-secondary" style="padding: 5px 10px; font-size: 12px;">
+                <i data-lucide="plus" style="width: 13px; height: 13px;"></i>
+                <span>Add</span>
+              </button>
+              <button id="sidebar-clear-all-btn" class="btn-icon" title="Clear all pages">
+                <i data-lucide="trash-2" style="width: 15px; height: 15px;"></i>
+              </button>
+            </div>
+            <input type="file" id="sidebar-file-input" multiple accept="image/*,.heic" style="display: none;" />
+          </div>
+
+          <!-- Sortable Thumbnails List -->
+          <div id="pages-container" class="pages-container">
+            <!-- Dynamic Page Thumbnail Cards Rendered by JS -->
+          </div>
+        </aside>
+
+        <!-- ------------------------------------------------------------------
+             CENTER: REAL-TIME PREVIEW CANVAS VIEWPORT
+             ------------------------------------------------------------------ -->
+        <section class="studio-center-canvas">
+          <!-- Floating Zoom Controls -->
+          <div class="canvas-floating-toolbar">
+            <button id="btn-zoom-out" class="btn-icon" title="Zoom Out">
+              <i data-lucide="minus" style="width: 16px; height: 16px;"></i>
+            </button>
+            <span id="zoom-level-text" class="zoom-level-text">100%</span>
+            <button id="btn-zoom-in" class="btn-icon" title="Zoom In">
+              <i data-lucide="plus" style="width: 16px; height: 16px;"></i>
+            </button>
+            <div class="toolbar-divider"></div>
+            <button id="btn-zoom-reset" class="btn-icon" title="Reset Zoom (100%)">
+              <i data-lucide="rotate-ccw" style="width: 15px; height: 15px;"></i>
+            </button>
+            <button id="btn-zoom-fit" class="btn-icon" title="Fit to Screen">
+              <i data-lucide="maximize" style="width: 15px; height: 15px;"></i>
+            </button>
+          </div>
+
+          <!-- Pan/Zoom Viewport Stage -->
+          <div id="canvas-stage-viewport" class="canvas-stage-viewport">
+            <div id="document-sheet-transform" class="document-sheet-transform-wrapper">
+              <!-- Physical Document Sheet (A4 / Letter / etc.) -->
+              <div id="document-sheet" class="document-sheet">
+                <div class="sheet-margin-guide"></div>
+                <div id="sheet-content-container" class="sheet-content-container">
+                  <!-- Active page image rendered here -->
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating Bottom Pagination Bar -->
+          <div class="canvas-pagination-bar">
+            <button id="btn-page-prev" class="btn-icon" title="Previous Page (Left Arrow)">
+              <i data-lucide="chevron-left" style="width: 18px; height: 18px;"></i>
+            </button>
+            <span id="pagination-current-label" class="pagination-label">Page 1 of 1</span>
+            <button id="btn-page-next" class="btn-icon" title="Next Page (Right Arrow)">
+              <i data-lucide="chevron-right" style="width: 18px; height: 18px;"></i>
+            </button>
+          </div>
+        </section>
+
+        <!-- ------------------------------------------------------------------
+             RIGHT SIDEBAR: THE CUSTOMIZATION & EDITING SUITE
+             ------------------------------------------------------------------ -->
+        <aside class="studio-sidebar-right">
+          <!-- Suite Tabs -->
+          <nav class="suite-tabs-nav">
+            <button class="suite-tab-btn active" data-tab="edit">
+              <i data-lucide="sliders" style="width: 16px; height: 16px;"></i>
+              <span>Edit & Crop</span>
+            </button>
+            <button class="suite-tab-btn" data-tab="page">
+              <i data-lucide="layout" style="width: 16px; height: 16px;"></i>
+              <span>Page Setup</span>
+            </button>
+            <button class="suite-tab-btn" data-tab="layout">
+              <i data-lucide="grid" style="width: 16px; height: 16px;"></i>
+              <span>Photo Mode</span>
+            </button>
+          </nav>
+
+          <div class="suite-tabs-content">
+
+            <!-- TAB 1: ADVANCED IMAGE EDITING & CROPPER -->
+            <div id="tab-pane-edit" class="tab-pane active">
+
+              <!-- Crop Trigger -->
+              <div class="control-section">
+                <div class="section-title-sm">
+                  <span>Interactive Cropper</span>
+                  <span class="badge badge-neutral">Cropper.js</span>
+                </div>
+                <button id="btn-open-cropper" class="btn btn-secondary" style="width: 100%;">
+                  <i data-lucide="crop" style="width: 16px; height: 16px; color: var(--violet-400);"></i>
+                  <span>Launch Precision Crop Engine</span>
+                </button>
+              </div>
+
+              <!-- Geometric Transformations -->
+              <div class="control-section">
+                <div class="section-title-sm">Transformations</div>
+                <div class="tool-btn-grid">
+                  <button id="btn-rotate-cw" class="tool-action-btn" title="Rotate 90° Clockwise">
+                    <i data-lucide="rotate-cw" style="width: 16px; height: 16px;"></i>
+                    <span>+90° CW</span>
+                  </button>
+                  <button id="btn-rotate-ccw" class="tool-action-btn" title="Rotate 90° Counter-Clockwise">
+                    <i data-lucide="rotate-ccw" style="width: 16px; height: 16px;"></i>
+                    <span>-90° CCW</span>
+                  </button>
+                  <button id="btn-flip-h" class="tool-action-btn" title="Flip Horizontal">
+                    <i data-lucide="flip-horizontal" style="width: 16px; height: 16px;"></i>
+                    <span>Flip H</span>
+                  </button>
+                  <button id="btn-flip-v" class="tool-action-btn" title="Flip Vertical">
+                    <i data-lucide="flip-vertical" style="width: 16px; height: 16px;"></i>
+                    <span>Flip V</span>
+                  </button>
+                </div>
+                <button id="btn-reset-transform" class="btn btn-subtle" style="font-size: 11px; align-self: flex-end; padding: 4px 8px;">
+                  Reset Orientation
+                </button>
+              </div>
+
+              <!-- Document Scan Presets -->
+              <div class="control-section">
+                <div class="section-title-sm">Document Scan Presets</div>
+                <div class="presets-grid">
+                  <button class="preset-pill-btn active" data-preset="original">
+                    <div class="preset-preview-dot" style="background: linear-gradient(135deg, #3b82f6, #ec4899); color: #fff;">O</div>
+                    <div class="preset-info">
+                      <span class="preset-name">Original Document</span>
+                      <span class="preset-tag">Natural unfiltered fidelity</span>
+                    </div>
+                  </button>
+
+                  <button class="preset-pill-btn" data-preset="scan">
+                    <div class="preset-preview-dot" style="background: #ffffff; color: #000; border: 1px solid #94a3b8;">B</div>
+                    <div class="preset-info">
+                      <span class="preset-name">High-Contrast B&W Scan</span>
+                      <span class="preset-tag">Receipts, contracts & ink clarity</span>
+                    </div>
+                  </button>
+
+                  <button class="preset-pill-btn" data-preset="grayscale">
+                    <div class="preset-preview-dot" style="background: #64748b; color: #fff;">G</div>
+                    <div class="preset-info">
+                      <span class="preset-name">Balanced Grayscale</span>
+                      <span class="preset-tag">ITU-R BT.709 neutral monochrome</span>
+                    </div>
+                  </button>
+
+                  <button class="preset-pill-btn" data-preset="vibrant">
+                    <div class="preset-preview-dot" style="background: linear-gradient(135deg, #8b5cf6, #f59e0b); color: #fff;">V</div>
+                    <div class="preset-info">
+                      <span class="preset-name">Vibrant Photo</span>
+                      <span class="preset-tag">Rich dynamic range & deep saturation</span>
+                    </div>
+                  </button>
+
+                  <button class="preset-pill-btn" data-preset="vintage">
+                    <div class="preset-preview-dot" style="background: #d97706; color: #fff;">W</div>
+                    <div class="preset-info">
+                      <span class="preset-name">Vintage Warm</span>
+                      <span class="preset-tag">Amber tone with lifted parchment</span>
+                    </div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Live Canvas Color Grading Sliders -->
+              <div class="control-section">
+                <div class="section-title-sm">
+                  <span>Color Grading & Sliders</span>
+                  <button id="btn-reset-sliders" class="btn btn-subtle" style="font-size: 11px; padding: 2px 6px;">Reset</button>
+                </div>
+
+                <!-- Brightness -->
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <span class="slider-label"><i data-lucide="sun" style="width: 14px; height: 14px;"></i> Brightness</span>
+                    <span id="val-brightness" class="slider-value">0</span>
+                  </div>
+                  <input type="range" id="slider-brightness" class="luxury-slider" min="-100" max="100" value="0" />
+                </div>
+
+                <!-- Contrast -->
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <span class="slider-label"><i data-lucide="circle-dot" style="width: 14px; height: 14px;"></i> Contrast</span>
+                    <span id="val-contrast" class="slider-value">0</span>
+                  </div>
+                  <input type="range" id="slider-contrast" class="luxury-slider" min="-100" max="100" value="0" />
+                </div>
+
+                <!-- Saturation -->
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <span class="slider-label"><i data-lucide="droplet" style="width: 14px; height: 14px;"></i> Saturation</span>
+                    <span id="val-saturation" class="slider-value">0</span>
+                  </div>
+                  <input type="range" id="slider-saturation" class="luxury-slider" min="-100" max="100" value="0" />
+                </div>
+
+                <!-- Exposure -->
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <span class="slider-label"><i data-lucide="aperture" style="width: 14px; height: 14px;"></i> Exposure</span>
+                    <span id="val-exposure" class="slider-value">0</span>
+                  </div>
+                  <input type="range" id="slider-exposure" class="luxury-slider" min="-100" max="100" value="0" />
+                </div>
+
+                <!-- Sharpness Convolution -->
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <span class="slider-label"><i data-lucide="sparkle" style="width: 14px; height: 14px;"></i> Sharpness (Convolution)</span>
+                    <span id="val-sharpness" class="slider-value">0</span>
+                  </div>
+                  <input type="range" id="slider-sharpness" class="luxury-slider" min="0" max="100" value="0" />
+                </div>
+              </div>
+            </div>
+
+
+            <!-- TAB 2: PAGE & DOCUMENT SETTINGS -->
+            <div id="tab-pane-page" class="tab-pane">
+
+              <!-- Page Size -->
+              <div class="control-section">
+                <div class="section-title-sm">Document Format</div>
+                <div class="option-chips-grid">
+                  <button class="option-chip active" data-page-size="a4">
+                    <span>A4</span>
+                    <span class="chip-meta">210×297 mm</span>
+                  </button>
+                  <button class="option-chip" data-page-size="letter">
+                    <span>Letter</span>
+                    <span class="chip-meta">8.5×11 in</span>
+                  </button>
+                  <button class="option-chip" data-page-size="legal">
+                    <span>Legal</span>
+                    <span class="chip-meta">8.5×14 in</span>
+                  </button>
+                  <button class="option-chip" data-page-size="a5">
+                    <span>A5</span>
+                    <span class="chip-meta">148×210 mm</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Orientation -->
+              <div class="control-section">
+                <div class="section-title-sm">Orientation</div>
+                <div class="segmented-control">
+                  <button class="segment-item active" data-orientation="portrait">
+                    <i data-lucide="file" style="width: 14px; height: 14px;"></i>
+                    <span>Portrait</span>
+                  </button>
+                  <button class="segment-item" data-orientation="landscape">
+                    <i data-lucide="file" style="width: 14px; height: 14px; transform: rotate(90deg);"></i>
+                    <span>Landscape</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Margins -->
+              <div class="control-section">
+                <div class="section-title-sm">Page Margins</div>
+                <div class="segmented-control">
+                  <button class="segment-item" data-margin="none">None</button>
+                  <button class="segment-item" data-margin="small">Small</button>
+                  <button class="segment-item active" data-margin="medium">Medium</button>
+                  <button class="segment-item" data-margin="executive">Executive</button>
+                </div>
+              </div>
+
+              <!-- Image Fitting Mode -->
+              <div class="control-section">
+                <div class="section-title-sm">Image Fitting Mode</div>
+                <div class="segmented-control">
+                  <button class="segment-item active" data-fit-mode="fit" title="Fit within margins preserving aspect ratio">
+                    <span>Fit Page</span>
+                  </button>
+                  <button class="segment-item" data-fit-mode="fill" title="Fill entire margin area, cropping overflow">
+                    <span>Fill Page</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Page Background Color -->
+              <div class="control-section">
+                <div class="section-title-sm">Page Background Color</div>
+                <div class="color-picker-row">
+                  <button class="color-swatch-btn active" data-color="#ffffff" style="background-color: #ffffff;" title="Pure White"></button>
+                  <button class="color-swatch-btn" data-color="#fdfbf7" style="background-color: #fdfbf7;" title="Warm Parchment"></button>
+                  <button class="color-swatch-btn" data-color="#0f172a" style="background-color: #0f172a;" title="Onyx Dark"></button>
+                  <div class="custom-color-input-wrapper" title="Pick Custom Color">
+                    <input type="color" id="custom-bg-color" value="#ffffff" />
+                  </div>
+                </div>
+              </div>
+            </div>
+
+
+            <!-- TAB 3: PHOTO MODE & MULTI-IMAGE LAYOUTS -->
+            <div id="tab-pane-layout" class="tab-pane">
+              <!-- Mode Switcher -->
+              <div class="control-section">
+                <div class="section-title-sm">Layout Paradigm</div>
+                <div class="segmented-control">
+                  <button class="segment-item active" data-doc-mode="document">
+                    <i data-lucide="file-text" style="width: 14px; height: 14px;"></i>
+                    <span>Document Mode</span>
+                  </button>
+                  <button class="segment-item" data-doc-mode="photo">
+                    <i data-lucide="image" style="width: 14px; height: 14px;"></i>
+                    <span>Photo Album</span>
+                  </button>
+                </div>
+                <p class="section-subtext">Document mode maps 1 image per page. Photo album packs multiple photos per page grid.</p>
+              </div>
+
+              <!-- Photo Layout Templates -->
+              <div class="control-section">
+                <div class="section-title-sm">Photo Grid Templates</div>
+                <div class="layout-card-grid">
+                  <div class="layout-card active" data-layout="1">
+                    <div class="layout-preview-box" style="grid-template-columns: 1fr;">
+                      <div style="background: var(--indigo-500); border-radius: 2px;"></div>
+                    </div>
+                    <span class="layout-card-title">1 Photo / Page</span>
+                  </div>
+
+                  <div class="layout-card" data-layout="2">
+                    <div class="layout-preview-box" style="grid-template-columns: 1fr 1fr;">
+                      <div style="background: var(--indigo-500); border-radius: 2px;"></div>
+                      <div style="background: var(--violet-500); border-radius: 2px;"></div>
+                    </div>
+                    <span class="layout-card-title">2 Photos / Page</span>
+                  </div>
+
+                  <div class="layout-card" data-layout="4">
+                    <div class="layout-preview-box" style="grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;">
+                      <div style="background: var(--indigo-500); border-radius: 2px;"></div>
+                      <div style="background: var(--violet-500); border-radius: 2px;"></div>
+                      <div style="background: var(--violet-500); border-radius: 2px;"></div>
+                      <div style="background: var(--indigo-500); border-radius: 2px;"></div>
+                    </div>
+                    <span class="layout-card-title">4 Photos / Page</span>
+                  </div>
+
+                  <div class="layout-card" data-layout="9">
+                    <div class="layout-preview-box" style="grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(3, 1fr);">
+                      <div style="background: var(--indigo-500); border-radius: 1px;"></div>
+                      <div style="background: var(--violet-500); border-radius: 1px;"></div>
+                      <div style="background: var(--indigo-500); border-radius: 1px;"></div>
+                      <div style="background: var(--violet-500); border-radius: 1px;"></div>
+                      <div style="background: var(--indigo-500); border-radius: 1px;"></div>
+                      <div style="background: var(--violet-500); border-radius: 1px;"></div>
+                      <div style="background: var(--indigo-500); border-radius: 1px;"></div>
+                      <div style="background: var(--violet-500); border-radius: 1px;"></div>
+                      <div style="background: var(--indigo-500); border-radius: 1px;"></div>
+                    </div>
+                    <span class="layout-card-title">Contact Sheet (9)</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </aside>
+
+        <!-- Mobile Drawer Backdrop -->
+        <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop"></div>
+
+      </main>
+
+      <!-- Mobile Bottom Dock (Visible only < 900px) -->
+      <nav class="mobile-bottom-nav">
+        <button class="mobile-nav-item" data-mobile-sheet="pages">
+          <i data-lucide="list-ordered" style="width: 18px; height: 18px;"></i>
+          <span>Pages</span>
+        </button>
+        <button class="mobile-nav-item active" data-mobile-sheet="canvas">
+          <i data-lucide="eye" style="width: 18px; height: 18px;"></i>
+          <span>Preview</span>
+        </button>
+        <button class="mobile-nav-item" data-mobile-sheet="tools">
+          <i data-lucide="sliders" style="width: 18px; height: 18px;"></i>
+          <span>Edit & Settings</span>
+        </button>
+      </nav>
+    </div>
+
+  </div><!-- /.app-container -->
+
+
+  <!-- ====================================================================
+       MODALS SYSTEM
+       ==================================================================== -->
+
+  <!-- 1. Interactive Cropper Modal -->
+  <div id="cropper-modal" class="modal-overlay">
+    <div class="modal-card cropper-modal-card">
+      <div class="modal-header">
+        <div class="modal-title">Interactive Precision Cropper</div>
+        <button class="btn-icon" data-close-modal aria-label="Close modal">
+          <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+        </button>
+      </div>
+
+      <div class="modal-body" style="padding: 16px;">
+        <div class="cropper-aspect-bar">
+          <span style="font-size: 12px; font-weight: 600; color: var(--text-muted); margin-right: 4px;">Aspect Ratio:</span>
+          <button class="btn btn-primary" data-crop-aspect="free">Freeform</button>
+          <button class="btn btn-secondary" data-crop-aspect="1:1">1:1 Square</button>
+          <button class="btn btn-secondary" data-crop-aspect="4:3">4:3 Standard</button>
+          <button class="btn btn-secondary" data-crop-aspect="16:9">16:9 Widescreen</button>
+          <button class="btn btn-secondary" data-crop-aspect="a4">A4 Ratio</button>
+        </div>
+
+        <div class="cropper-workspace-area">
+          <img id="cropper-image-element" src="" alt="Cropper Preview" style="max-width: 100%; display: block;" />
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="btn-cancel-crop" class="btn btn-secondary">Cancel</button>
+        <button id="btn-apply-crop" class="btn btn-primary">
+          <i data-lucide="check" style="width: 16px; height: 16px;"></i>
+          <span>Apply Crop</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 2. PDF Export Progress Modal -->
+  <div id="export-progress-modal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-header">
+        <div class="modal-title">Synthesizing Executive PDF</div>
+      </div>
+
+      <div class="modal-body">
+        <div class="export-steps-list">
+          <div class="export-step-row active" id="step-1">
+            <div class="step-icon-circle">1</div>
+            <div>
+              <div style="font-size: 13px; font-weight: 700;">Color Grading & Filters</div>
+              <div style="font-size: 11px; color: var(--text-muted);">Baking canvas adjustments, convolution, and scans</div>
+            </div>
+          </div>
+
+          <div class="export-step-row" id="step-2">
+            <div class="step-icon-circle">2</div>
+            <div>
+              <div style="font-size: 13px; font-weight: 700;">Scaling Page Matrices</div>
+              <div style="font-size: 11px; color: var(--text-muted);">Calculating page margins, ratios & photo grids</div>
+            </div>
+          </div>
+
+          <div class="export-step-row" id="step-3">
+            <div class="step-icon-circle">3</div>
+            <div>
+              <div style="font-size: 13px; font-weight: 700;">Synthesizing PDF Binary Blob</div>
+              <div style="font-size: 11px; color: var(--text-muted);">jsPDF client-side assembly & memory stream</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 3. PDF Export Success Modal -->
+  <div id="export-success-modal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 480px;">
+      <div class="modal-header">
+        <div class="modal-title">Document Ready</div>
+        <button class="btn-icon" data-close-modal aria-label="Close modal">
+          <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="success-celebration-box">
+          <div class="success-icon-badge">
+            <i data-lucide="file-check" style="width: 36px; height: 36px;"></i>
+          </div>
+          <div>
+            <h3 style="font-size: 18px; font-weight: 700; margin-bottom: 4px;">Executive PDF Generated</h3>
+            <p style="font-size: 13px; color: var(--text-secondary);">Your document is synthesized and ready for distribution.</p>
+          </div>
+
+          <div class="doc-metadata-summary">
+            <div>
+              <div class="meta-item-label">Document Title</div>
+              <div id="meta-filename" class="meta-item-val" style="font-size: 13px; text-overflow: ellipsis; overflow: hidden; white-space: nowrap;">PixelFold_Document.pdf</div>
+            </div>
+            <div>
+              <div class="meta-item-label">Page Count</div>
+              <div id="meta-page-count" class="meta-item-val">4 Pages</div>
+            </div>
+            <div>
+              <div class="meta-item-label">Resolution</div>
+              <div class="meta-item-val">300 DPI Studio</div>
+            </div>
+            <div>
+              <div class="meta-item-label">Estimated Size</div>
+              <div id="meta-file-size" class="meta-item-val">1.2 MB</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer" style="justify-content: space-between;">
+        <button class="btn btn-secondary" data-close-modal>Done</button>
+        <div style="display: flex; gap: 8px;">
+          <button id="btn-preview-pdf" class="btn btn-secondary">
+            <i data-lucide="external-link" style="width: 15px; height: 15px;"></i>
+            <span>Preview in Tab</span>
+          </button>
+          <button id="btn-download-pdf" class="btn btn-primary">
+            <i data-lucide="download" style="width: 16px; height: 16px;"></i>
+            <span>Download PDF</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 4. Unsaved Changes Protection Modal -->
+  <div id="unsaved-modal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-header">
+        <div class="modal-title">Start New Project?</div>
+        <button class="btn-icon" data-close-modal aria-label="Close modal">
+          <i data-lucide="x" style="width: 18px; height: 18px;"></i>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.5;">
+          Starting a new project will clear the current pages and custom adjustments in memory. Are you sure you want to proceed?
+        </p>
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-close-modal>Keep Editing</button>
+        <button id="btn-confirm-new-project" class="btn btn-primary btn-danger">Start New Project</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Floating Toast Notification Container -->
+  <div id="toast-container"></div>
+
+
+  <!-- ====================================================================
+       CDN SCRIPT LIBRARIES
+       ==================================================================== -->
+  <!-- SortableJS (Drag & Drop Sequence) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+
+  <!-- Cropper.js (Interactive Cropping) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
+
+  <!-- jsPDF (Client-side PDF Engine) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- ====================================================================
+       PIXELFOLD CORE MODULES
+       ==================================================================== -->
+  <script src="js/canvas-edit.js"></script>
+  <script src="js/ui-utils.js"></script>
+  <script src="js/upload.js"></script>
+  <script src="js/pdf-engine.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
